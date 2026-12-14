@@ -1,0 +1,918 @@
+# \FarlookAPI
+
+All URIs are relative to *https://farlook.invalid*
+
+Method | HTTP request | Description
+------------- | ------------- | -------------
+[**BatchExtract**](FarlookAPI.md#BatchExtract) | **Post** /v1/batch-extract | Extract a list of public pages
+[**CallMap**](FarlookAPI.md#CallMap) | **Post** /v1/map | Discover page and sitemap URLs
+[**CancelJob**](FarlookAPI.md#CancelJob) | **Post** /v1/jobs/{id}/cancel | Cancel a job
+[**Crawl**](FarlookAPI.md#Crawl) | **Post** /v1/crawl | Read a bounded set of site pages
+[**Extract**](FarlookAPI.md#Extract) | **Post** /v1/extract | Turn a page into readable content
+[**Job**](FarlookAPI.md#Job) | **Get** /v1/jobs/{id} | Get a job and its result
+[**Jobs**](FarlookAPI.md#Jobs) | **Get** /v1/jobs | List background jobs
+[**Logs**](FarlookAPI.md#Logs) | **Get** /v1/logs | List request logs
+[**RegisterWebhook**](FarlookAPI.md#RegisterWebhook) | **Post** /v1/jobs/{id}/webhook | Register a completion webhook
+[**Research**](FarlookAPI.md#Research) | **Post** /v1/research | Generate a source-linked report
+[**Search**](FarlookAPI.md#Search) | **Post** /v1/search | Find pages across the web
+[**Usage**](FarlookAPI.md#Usage) | **Get** /v1/usage | Read your workspace balance
+[**WebhookStatus**](FarlookAPI.md#WebhookStatus) | **Get** /v1/jobs/{id}/webhook | Read webhook delivery status
+
+
+
+## BatchExtract
+
+> Map202Response BatchExtract(ctx).BatchExtractRequest(batchExtractRequest).IdempotencyKey(idempotencyKey).Execute()
+
+Extract a list of public pages
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/farlookhq/farlook-go"
+)
+
+func main() {
+	batchExtractRequest := *openapiclient.NewBatchExtractRequest([]string{"Urls_example"}) // BatchExtractRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | Use a unique key per logical operation and reuse it for retries with identical input. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.FarlookAPI.BatchExtract(context.Background()).BatchExtractRequest(batchExtractRequest).IdempotencyKey(idempotencyKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `FarlookAPI.BatchExtract``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchExtract`: Map202Response
+	fmt.Fprintf(os.Stdout, "Response from `FarlookAPI.BatchExtract`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchExtractRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **batchExtractRequest** | [**BatchExtractRequest**](BatchExtractRequest.md) |  | 
+ **idempotencyKey** | **string** | Use a unique key per logical operation and reuse it for retries with identical input. | 
+
+### Return type
+
+[**Map202Response**](Map202Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## CallMap
+
+> Map202Response CallMap(ctx).MapRequest(mapRequest).IdempotencyKey(idempotencyKey).Execute()
+
+Discover page and sitemap URLs
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/farlookhq/farlook-go"
+)
+
+func main() {
+	mapRequest := *openapiclient.NewMapRequest("Url_example") // MapRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | Use a unique key per logical operation and reuse it for retries with identical input. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.FarlookAPI.CallMap(context.Background()).MapRequest(mapRequest).IdempotencyKey(idempotencyKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `FarlookAPI.CallMap``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CallMap`: Map202Response
+	fmt.Fprintf(os.Stdout, "Response from `FarlookAPI.CallMap`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCallMapRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **mapRequest** | [**MapRequest**](MapRequest.md) |  | 
+ **idempotencyKey** | **string** | Use a unique key per logical operation and reuse it for retries with identical input. | 
+
+### Return type
+
+[**Map202Response**](Map202Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## CancelJob
+
+> CancelJob200Response CancelJob(ctx, id).Execute()
+
+Cancel a job
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/farlookhq/farlook-go"
+)
+
+func main() {
+	id := "id_example" // string | Job ID returned by map, crawl, batch extract or research.
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.FarlookAPI.CancelJob(context.Background(), id).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `FarlookAPI.CancelJob``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CancelJob`: CancelJob200Response
+	fmt.Fprintf(os.Stdout, "Response from `FarlookAPI.CancelJob`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** | Job ID returned by map, crawl, batch extract or research. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCancelJobRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**CancelJob200Response**](CancelJob200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## Crawl
+
+> Map202Response Crawl(ctx).CrawlRequest(crawlRequest).IdempotencyKey(idempotencyKey).Execute()
+
+Read a bounded set of site pages
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/farlookhq/farlook-go"
+)
+
+func main() {
+	crawlRequest := *openapiclient.NewCrawlRequest("Url_example") // CrawlRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | Use a unique key per logical operation and reuse it for retries with identical input. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.FarlookAPI.Crawl(context.Background()).CrawlRequest(crawlRequest).IdempotencyKey(idempotencyKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `FarlookAPI.Crawl``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `Crawl`: Map202Response
+	fmt.Fprintf(os.Stdout, "Response from `FarlookAPI.Crawl`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCrawlRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **crawlRequest** | [**CrawlRequest**](CrawlRequest.md) |  | 
+ **idempotencyKey** | **string** | Use a unique key per logical operation and reuse it for retries with identical input. | 
+
+### Return type
+
+[**Map202Response**](Map202Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## Extract
+
+> Extract200Response Extract(ctx).ExtractRequest(extractRequest).IdempotencyKey(idempotencyKey).Execute()
+
+Turn a page into readable content
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/farlookhq/farlook-go"
+)
+
+func main() {
+	extractRequest := *openapiclient.NewExtractRequest("Url_example") // ExtractRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | Use a unique key per logical operation and reuse it for retries with identical input. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.FarlookAPI.Extract(context.Background()).ExtractRequest(extractRequest).IdempotencyKey(idempotencyKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `FarlookAPI.Extract``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `Extract`: Extract200Response
+	fmt.Fprintf(os.Stdout, "Response from `FarlookAPI.Extract`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiExtractRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **extractRequest** | [**ExtractRequest**](ExtractRequest.md) |  | 
+ **idempotencyKey** | **string** | Use a unique key per logical operation and reuse it for retries with identical input. | 
+
+### Return type
+
+[**Extract200Response**](Extract200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## Job
+
+> Map202Response Job(ctx, id).Execute()
+
+Get a job and its result
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/farlookhq/farlook-go"
+)
+
+func main() {
+	id := "id_example" // string | Job ID returned by map, crawl, batch extract or research.
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.FarlookAPI.Job(context.Background(), id).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `FarlookAPI.Job``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `Job`: Map202Response
+	fmt.Fprintf(os.Stdout, "Response from `FarlookAPI.Job`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** | Job ID returned by map, crawl, batch extract or research. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiJobRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**Map202Response**](Map202Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## Jobs
+
+> Jobs200Response Jobs(ctx).Limit(limit).Cursor(cursor).Type_(type_).Status(status).Execute()
+
+List background jobs
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/farlookhq/farlook-go"
+)
+
+func main() {
+	limit := int32(56) // int32 | Page size. (optional) (default to 50)
+	cursor := "cursor_example" // string | Use next_cursor from the previous response. Newest records first. (optional)
+	type_ := "type__example" // string | Filter by operation. (optional)
+	status := "status_example" // string | Filter by job status. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.FarlookAPI.Jobs(context.Background()).Limit(limit).Cursor(cursor).Type_(type_).Status(status).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `FarlookAPI.Jobs``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `Jobs`: Jobs200Response
+	fmt.Fprintf(os.Stdout, "Response from `FarlookAPI.Jobs`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiJobsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **limit** | **int32** | Page size. | [default to 50]
+ **cursor** | **string** | Use next_cursor from the previous response. Newest records first. | 
+ **type_** | **string** | Filter by operation. | 
+ **status** | **string** | Filter by job status. | 
+
+### Return type
+
+[**Jobs200Response**](Jobs200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## Logs
+
+> Logs200Response Logs(ctx).Limit(limit).Cursor(cursor).Operation(operation).StatusCode(statusCode).Execute()
+
+List request logs
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/farlookhq/farlook-go"
+)
+
+func main() {
+	limit := int32(56) // int32 | Page size. (optional) (default to 50)
+	cursor := "cursor_example" // string | Use next_cursor from the previous response. Newest records first. (optional)
+	operation := "operation_example" // string | Filter by billed operation. (optional)
+	statusCode := int32(56) // int32 | Filter by HTTP status. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.FarlookAPI.Logs(context.Background()).Limit(limit).Cursor(cursor).Operation(operation).StatusCode(statusCode).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `FarlookAPI.Logs``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `Logs`: Logs200Response
+	fmt.Fprintf(os.Stdout, "Response from `FarlookAPI.Logs`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiLogsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **limit** | **int32** | Page size. | [default to 50]
+ **cursor** | **string** | Use next_cursor from the previous response. Newest records first. | 
+ **operation** | **string** | Filter by billed operation. | 
+ **statusCode** | **int32** | Filter by HTTP status. | 
+
+### Return type
+
+[**Logs200Response**](Logs200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## RegisterWebhook
+
+> WebhookStatus200Response RegisterWebhook(ctx, id).RegisterWebhookRequest(registerWebhookRequest).IdempotencyKey(idempotencyKey).Execute()
+
+Register a completion webhook
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/farlookhq/farlook-go"
+)
+
+func main() {
+	id := "id_example" // string | Job ID returned by map, crawl, batch extract or research.
+	registerWebhookRequest := *openapiclient.NewRegisterWebhookRequest("Url_example", "Secret_example") // RegisterWebhookRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | Use a unique key per logical operation and reuse it for retries with identical input. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.FarlookAPI.RegisterWebhook(context.Background(), id).RegisterWebhookRequest(registerWebhookRequest).IdempotencyKey(idempotencyKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `FarlookAPI.RegisterWebhook``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `RegisterWebhook`: WebhookStatus200Response
+	fmt.Fprintf(os.Stdout, "Response from `FarlookAPI.RegisterWebhook`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** | Job ID returned by map, crawl, batch extract or research. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiRegisterWebhookRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **registerWebhookRequest** | [**RegisterWebhookRequest**](RegisterWebhookRequest.md) |  | 
+ **idempotencyKey** | **string** | Use a unique key per logical operation and reuse it for retries with identical input. | 
+
+### Return type
+
+[**WebhookStatus200Response**](WebhookStatus200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## Research
+
+> Map202Response Research(ctx).ResearchRequest(researchRequest).IdempotencyKey(idempotencyKey).Execute()
+
+Generate a source-linked report
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/farlookhq/farlook-go"
+)
+
+func main() {
+	researchRequest := *openapiclient.NewResearchRequest("Query_example") // ResearchRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | Use a unique key per logical operation and reuse it for retries with identical input. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.FarlookAPI.Research(context.Background()).ResearchRequest(researchRequest).IdempotencyKey(idempotencyKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `FarlookAPI.Research``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `Research`: Map202Response
+	fmt.Fprintf(os.Stdout, "Response from `FarlookAPI.Research`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiResearchRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **researchRequest** | [**ResearchRequest**](ResearchRequest.md) |  | 
+ **idempotencyKey** | **string** | Use a unique key per logical operation and reuse it for retries with identical input. | 
+
+### Return type
+
+[**Map202Response**](Map202Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## Search
+
+> Search200Response Search(ctx).SearchRequest(searchRequest).IdempotencyKey(idempotencyKey).Execute()
+
+Find pages across the web
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/farlookhq/farlook-go"
+)
+
+func main() {
+	searchRequest := *openapiclient.NewSearchRequest("Query_example") // SearchRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | Use a unique key per logical operation and reuse it for retries with identical input. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.FarlookAPI.Search(context.Background()).SearchRequest(searchRequest).IdempotencyKey(idempotencyKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `FarlookAPI.Search``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `Search`: Search200Response
+	fmt.Fprintf(os.Stdout, "Response from `FarlookAPI.Search`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiSearchRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **searchRequest** | [**SearchRequest**](SearchRequest.md) |  | 
+ **idempotencyKey** | **string** | Use a unique key per logical operation and reuse it for retries with identical input. | 
+
+### Return type
+
+[**Search200Response**](Search200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## Usage
+
+> Usage200Response Usage(ctx).Execute()
+
+Read your workspace balance
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/farlookhq/farlook-go"
+)
+
+func main() {
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.FarlookAPI.Usage(context.Background()).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `FarlookAPI.Usage``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `Usage`: Usage200Response
+	fmt.Fprintf(os.Stdout, "Response from `FarlookAPI.Usage`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUsageRequest struct via the builder pattern
+
+
+### Return type
+
+[**Usage200Response**](Usage200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## WebhookStatus
+
+> WebhookStatus200Response WebhookStatus(ctx, id).Execute()
+
+Read webhook delivery status
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/farlookhq/farlook-go"
+)
+
+func main() {
+	id := "id_example" // string | Job ID returned by map, crawl, batch extract or research.
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.FarlookAPI.WebhookStatus(context.Background(), id).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `FarlookAPI.WebhookStatus``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `WebhookStatus`: WebhookStatus200Response
+	fmt.Fprintf(os.Stdout, "Response from `FarlookAPI.WebhookStatus`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** | Job ID returned by map, crawl, batch extract or research. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiWebhookStatusRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**WebhookStatus200Response**](WebhookStatus200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
