@@ -11,7 +11,7 @@
 ## Install
 
 ```bash
-go get github.com/farlookhq/farlook-go@v0.2.0
+go get github.com/farlookhq/farlook-go@v0.2.1
 ```
 
 ## Connect your workspace
