@@ -8,6 +8,9 @@ Name | Type | Description | Notes
 **Formats** | Pointer to **[]string** | Representations returned under content. HTML is sanitized main-content HTML, not the original page. | [optional] [default to ["markdown"]]
 **IncludeRawHtml** | Pointer to **bool** | Also return the fetched, untrusted original HTML under raw_html. Never render it directly. | [optional] [default to false]
 **Schema** | Pointer to **map[string]interface{}** | Optional bounded JSON Schema (object, arrays and primitive types; no external references). | [optional] 
+**SnapshotAsOf** | Pointer to **string** | Latest archived version by YYYY-MM-DD at 00:00 UTC, or an exact UTC cutoff like 2025-01-01T12:00:00.000Z. No live fetch. | [optional]
+**Summary** | Pointer to **map[string]interface{}** | Request a summary with true or an object. Optional bounded JSON Schema for structured results. | [optional]
+**Highlights** | Pointer to **map[string]interface{}** | Request excerpts with true or an object. Set semantic to use AI. | [optional]
 
 ## Methods
 
@@ -122,6 +125,81 @@ SetSchema sets Schema field to given value.
 `func (o *ExtractRequest) HasSchema() bool`
 
 HasSchema returns a boolean if a field has been set.
+
+### GetSnapshotAsOf
+
+`func (o *ExtractRequest) GetSnapshotAsOf() string`
+
+GetSnapshotAsOf returns the SnapshotAsOf field if non-nil, zero value otherwise.
+
+### GetSnapshotAsOfOk
+
+`func (o *ExtractRequest) GetSnapshotAsOfOk() (*string, bool)`
+
+GetSnapshotAsOfOk returns a tuple with the SnapshotAsOf field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSnapshotAsOf
+
+`func (o *ExtractRequest) SetSnapshotAsOf(v string)`
+
+SetSnapshotAsOf sets SnapshotAsOf field to given value.
+
+### HasSnapshotAsOf
+
+`func (o *ExtractRequest) HasSnapshotAsOf() bool`
+
+HasSnapshotAsOf returns a boolean if a field has been set.
+
+### GetSummary
+
+`func (o *ExtractRequest) GetSummary() map[string]interface{}`
+
+GetSummary returns the Summary field if non-nil, zero value otherwise.
+
+### GetSummaryOk
+
+`func (o *ExtractRequest) GetSummaryOk() (*map[string]interface{}, bool)`
+
+GetSummaryOk returns a tuple with the Summary field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSummary
+
+`func (o *ExtractRequest) SetSummary(v map[string]interface{})`
+
+SetSummary sets Summary field to given value.
+
+### HasSummary
+
+`func (o *ExtractRequest) HasSummary() bool`
+
+HasSummary returns a boolean if a field has been set.
+
+### GetHighlights
+
+`func (o *ExtractRequest) GetHighlights() map[string]interface{}`
+
+GetHighlights returns the Highlights field if non-nil, zero value otherwise.
+
+### GetHighlightsOk
+
+`func (o *ExtractRequest) GetHighlightsOk() (*map[string]interface{}, bool)`
+
+GetHighlightsOk returns a tuple with the Highlights field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHighlights
+
+`func (o *ExtractRequest) SetHighlights(v map[string]interface{})`
+
+SetHighlights sets Highlights field to given value.
+
+### HasHighlights
+
+`func (o *ExtractRequest) HasHighlights() bool`
+
+HasHighlights returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

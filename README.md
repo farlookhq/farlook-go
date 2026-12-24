@@ -11,7 +11,7 @@
 ## Install
 
 ```bash
-go get github.com/farlookhq/farlook-go@v0.1.0
+go get github.com/farlookhq/farlook-go@v0.2.0
 ```
 
 ## Connect your workspace
@@ -60,12 +60,22 @@ func main() {
 | :--- | :--- | :--- |
 | [Find relevant pages](https://farlook.dev/docs/search) | `Search` | Ranked results and excerpts |
 | [Read one page](https://farlook.dev/docs/extract) | `Extract` | Markdown, text, HTML or structured JSON |
+| [Compare past versions](https://farlook.dev/docs/rewind) | `Rewind` | Timeline, archived page or diff |
+| [Read archived pages](https://farlook.dev/docs/contents) | `Contents` | Text and per-URL status for up to 10 URLs |
 | [Discover URLs](https://farlook.dev/docs/map) | `CallMap` | Background job |
 | [Read multiple pages](https://farlook.dev/docs/crawl) | `Crawl` · `BatchExtract` | Background job |
 | [Write a sourced report](https://farlook.dev/docs/research) | `Research` | Background job |
 | [Manage jobs](https://farlook.dev/docs/async-jobs) | `Jobs` · `Job` · `CancelJob` | Status, results or cancellation |
 | [Track delivery](https://farlook.dev/docs/register-webhook) | `RegisterWebhook` · `WebhookStatus` | Webhook delivery status |
 | [Check usage](https://farlook.dev/docs/usage) | `Usage` · `Logs` | Balance and request history |
+
+## Read a past version
+
+With the `extract` scope, pass `snapshotAsOf` (for example, `2025-01-01`) to
+`Extract` to read the latest available capture at or before 00:00 UTC
+on that date. Python uses `snapshot_as_of`. Missing captures never trigger a live fetch.
+Each timeline or returned page costs 1 credit. A comparison costs 2 credits.
+Generated summaries and semantic highlights together add at most 1 credit per page.
 
 ## From request to report
 

@@ -11,6 +11,14 @@ Name | Type | Description | Notes
 **Content** | [**Search200ResponseContent**](Search200ResponseContent.md) |  | 
 **RawHtml** | Pointer to **string** |  | [optional] 
 **Json** | Pointer to **map[string]interface{}** |  | [optional] 
+**CapturedAt** | Pointer to **string** |  | [optional]
+**Author** | Pointer to **NullableString** |  | [optional]
+**PublishedDate** | Pointer to **NullableString** |  | [optional]
+**Summary** | Pointer to **interface{}** | Plain text, a validated structured object or null when structured output is unavailable. | [optional]
+**SummarySource** | Pointer to **string** |  | [optional]
+**Highlights** | Pointer to **[]string** |  | [optional]
+**HighlightsSource** | Pointer to **string** |  | [optional]
+**Sample** | Pointer to **bool** |  | [optional]
 
 ## Methods
 
@@ -200,6 +208,236 @@ SetJson sets Json field to given value.
 `func (o *Extract200ResponseDataInner) HasJson() bool`
 
 HasJson returns a boolean if a field has been set.
+
+### GetCapturedAt
+
+`func (o *Extract200ResponseDataInner) GetCapturedAt() string`
+
+GetCapturedAt returns the CapturedAt field if non-nil, zero value otherwise.
+
+### GetCapturedAtOk
+
+`func (o *Extract200ResponseDataInner) GetCapturedAtOk() (*string, bool)`
+
+GetCapturedAtOk returns a tuple with the CapturedAt field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCapturedAt
+
+`func (o *Extract200ResponseDataInner) SetCapturedAt(v string)`
+
+SetCapturedAt sets CapturedAt field to given value.
+
+### HasCapturedAt
+
+`func (o *Extract200ResponseDataInner) HasCapturedAt() bool`
+
+HasCapturedAt returns a boolean if a field has been set.
+
+### GetAuthor
+
+`func (o *Extract200ResponseDataInner) GetAuthor() string`
+
+GetAuthor returns the Author field if non-nil, zero value otherwise.
+
+### GetAuthorOk
+
+`func (o *Extract200ResponseDataInner) GetAuthorOk() (*string, bool)`
+
+GetAuthorOk returns a tuple with the Author field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAuthor
+
+`func (o *Extract200ResponseDataInner) SetAuthor(v string)`
+
+SetAuthor sets Author field to given value.
+
+### HasAuthor
+
+`func (o *Extract200ResponseDataInner) HasAuthor() bool`
+
+HasAuthor returns a boolean if a field has been set.
+
+### SetAuthorNil
+
+`func (o *Extract200ResponseDataInner) SetAuthorNil(b bool)`
+
+ SetAuthorNil sets the value for Author to be an explicit nil
+
+### UnsetAuthor
+`func (o *Extract200ResponseDataInner) UnsetAuthor()`
+
+UnsetAuthor ensures that no value is present for Author, not even an explicit nil
+### GetPublishedDate
+
+`func (o *Extract200ResponseDataInner) GetPublishedDate() string`
+
+GetPublishedDate returns the PublishedDate field if non-nil, zero value otherwise.
+
+### GetPublishedDateOk
+
+`func (o *Extract200ResponseDataInner) GetPublishedDateOk() (*string, bool)`
+
+GetPublishedDateOk returns a tuple with the PublishedDate field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPublishedDate
+
+`func (o *Extract200ResponseDataInner) SetPublishedDate(v string)`
+
+SetPublishedDate sets PublishedDate field to given value.
+
+### HasPublishedDate
+
+`func (o *Extract200ResponseDataInner) HasPublishedDate() bool`
+
+HasPublishedDate returns a boolean if a field has been set.
+
+### SetPublishedDateNil
+
+`func (o *Extract200ResponseDataInner) SetPublishedDateNil(b bool)`
+
+ SetPublishedDateNil sets the value for PublishedDate to be an explicit nil
+
+### UnsetPublishedDate
+`func (o *Extract200ResponseDataInner) UnsetPublishedDate()`
+
+UnsetPublishedDate ensures that no value is present for PublishedDate, not even an explicit nil
+### GetSummary
+
+`func (o *Extract200ResponseDataInner) GetSummary() interface{}`
+
+GetSummary returns the Summary field if non-nil, zero value otherwise.
+
+### GetSummaryOk
+
+`func (o *Extract200ResponseDataInner) GetSummaryOk() (*interface{}, bool)`
+
+GetSummaryOk returns a tuple with the Summary field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSummary
+
+`func (o *Extract200ResponseDataInner) SetSummary(v interface{})`
+
+SetSummary sets Summary field to given value.
+
+### HasSummary
+
+`func (o *Extract200ResponseDataInner) HasSummary() bool`
+
+HasSummary returns a boolean if a field has been set.
+
+### SetSummaryNil
+
+`func (o *Extract200ResponseDataInner) SetSummaryNil(b bool)`
+
+ SetSummaryNil sets the value for Summary to be an explicit nil
+
+### UnsetSummary
+`func (o *Extract200ResponseDataInner) UnsetSummary()`
+
+UnsetSummary ensures that no value is present for Summary, not even an explicit nil
+### GetSummarySource
+
+`func (o *Extract200ResponseDataInner) GetSummarySource() string`
+
+GetSummarySource returns the SummarySource field if non-nil, zero value otherwise.
+
+### GetSummarySourceOk
+
+`func (o *Extract200ResponseDataInner) GetSummarySourceOk() (*string, bool)`
+
+GetSummarySourceOk returns a tuple with the SummarySource field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSummarySource
+
+`func (o *Extract200ResponseDataInner) SetSummarySource(v string)`
+
+SetSummarySource sets SummarySource field to given value.
+
+### HasSummarySource
+
+`func (o *Extract200ResponseDataInner) HasSummarySource() bool`
+
+HasSummarySource returns a boolean if a field has been set.
+
+### GetHighlights
+
+`func (o *Extract200ResponseDataInner) GetHighlights() []string`
+
+GetHighlights returns the Highlights field if non-nil, zero value otherwise.
+
+### GetHighlightsOk
+
+`func (o *Extract200ResponseDataInner) GetHighlightsOk() (*[]string, bool)`
+
+GetHighlightsOk returns a tuple with the Highlights field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHighlights
+
+`func (o *Extract200ResponseDataInner) SetHighlights(v []string)`
+
+SetHighlights sets Highlights field to given value.
+
+### HasHighlights
+
+`func (o *Extract200ResponseDataInner) HasHighlights() bool`
+
+HasHighlights returns a boolean if a field has been set.
+
+### GetHighlightsSource
+
+`func (o *Extract200ResponseDataInner) GetHighlightsSource() string`
+
+GetHighlightsSource returns the HighlightsSource field if non-nil, zero value otherwise.
+
+### GetHighlightsSourceOk
+
+`func (o *Extract200ResponseDataInner) GetHighlightsSourceOk() (*string, bool)`
+
+GetHighlightsSourceOk returns a tuple with the HighlightsSource field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHighlightsSource
+
+`func (o *Extract200ResponseDataInner) SetHighlightsSource(v string)`
+
+SetHighlightsSource sets HighlightsSource field to given value.
+
+### HasHighlightsSource
+
+`func (o *Extract200ResponseDataInner) HasHighlightsSource() bool`
+
+HasHighlightsSource returns a boolean if a field has been set.
+
+### GetSample
+
+`func (o *Extract200ResponseDataInner) GetSample() bool`
+
+GetSample returns the Sample field if non-nil, zero value otherwise.
+
+### GetSampleOk
+
+`func (o *Extract200ResponseDataInner) GetSampleOk() (*bool, bool)`
+
+GetSampleOk returns a tuple with the Sample field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSample
+
+`func (o *Extract200ResponseDataInner) SetSample(v bool)`
+
+SetSample sets Sample field to given value.
+
+### HasSample
+
+`func (o *Extract200ResponseDataInner) HasSample() bool`
+
+HasSample returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
