@@ -122,6 +122,95 @@ type FarlookAPI interface {
 	CreateMonitorExecute(r ApiCreateMonitorRequest) (*CreateMonitor201Response, *http.Response, error)
 
 	/*
+	DataCall Call a Farlook Data method
+
+	Check the scope and availability in GET /v1/data/methods/{platform}/{method}. Only methods marked Available accept live requests. Start allows 50 successful Social requests per workspace per UTC month, including pages. Reuse cursors with the same input. Replays outside the permitted retention period return 409.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param platform Platform identifier, e.g. twitter.
+	@param method Method identifier, e.g. profile.
+	@return ApiDataCallRequest
+	*/
+	DataCall(ctx context.Context, platform string, method string) ApiDataCallRequest
+
+	// DataCallExecute executes the request
+	//  @return map[string]interface{}
+	DataCallExecute(r ApiDataCallRequest) (map[string]interface{}, *http.Response, error)
+
+	/*
+	DataCategories Read Data categories
+
+	List the categories visible to this key. Filter by category, platform or search text.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiDataCategoriesRequest
+	*/
+	DataCategories(ctx context.Context) ApiDataCategoriesRequest
+
+	// DataCategoriesExecute executes the request
+	//  @return map[string]interface{}
+	DataCategoriesExecute(r ApiDataCategoriesRequest) (map[string]interface{}, *http.Response, error)
+
+	/*
+	DataMethod Read Data method
+
+	Inspect the input and output schemas, page price, limits and examples for one method.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param platform Platform identifier.
+	@param method Method identifier.
+	@return ApiDataMethodRequest
+	*/
+	DataMethod(ctx context.Context, platform string, method string) ApiDataMethodRequest
+
+	// DataMethodExecute executes the request
+	//  @return map[string]interface{}
+	DataMethodExecute(r ApiDataMethodRequest) (map[string]interface{}, *http.Response, error)
+
+	/*
+	DataMethods Read Data methods
+
+	Browse method IDs, prices and delivery status. Planned Social schemas may change before release and have no published price. Only verified entries are available.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiDataMethodsRequest
+	*/
+	DataMethods(ctx context.Context) ApiDataMethodsRequest
+
+	// DataMethodsExecute executes the request
+	//  @return map[string]interface{}
+	DataMethodsExecute(r ApiDataMethodsRequest) (map[string]interface{}, *http.Response, error)
+
+	/*
+	DataPlatform Read Data platform
+
+	Look up a platform and its category identifiers. Use the platform filter to list its methods.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param platform Platform identifier.
+	@return ApiDataPlatformRequest
+	*/
+	DataPlatform(ctx context.Context, platform string) ApiDataPlatformRequest
+
+	// DataPlatformExecute executes the request
+	//  @return map[string]interface{}
+	DataPlatformExecute(r ApiDataPlatformRequest) (map[string]interface{}, *http.Response, error)
+
+	/*
+	DataPlatforms Read Data platforms
+
+	Find platforms by name or identifier.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiDataPlatformsRequest
+	*/
+	DataPlatforms(ctx context.Context) ApiDataPlatformsRequest
+
+	// DataPlatformsExecute executes the request
+	//  @return map[string]interface{}
+	DataPlatformsExecute(r ApiDataPlatformsRequest) (map[string]interface{}, *http.Response, error)
+
+	/*
 	Extract Turn a page into readable content
 
 	Extracts a public page or supported document, including PDFs with a text layer. A configured renderer can retry dynamic pages. Optional schema requests structured JSON after extraction. Browser actions and OCR are unavailable. Set snapshotAsOf for archive-only extraction with optional summary and highlights. All plans use the same credit rates. The maximum cost is reserved upfront. Missing pages are free. Local fallbacks have no AI surcharge. See usage.credits for the final cost.
@@ -1082,6 +1171,806 @@ func (a *FarlookAPIService) CreateMonitorExecute(r ApiCreateMonitorRequest) (*Cr
 	}
 	// body params
 	localVarPostBody = r.createMonitorRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiDataCallRequest struct {
+	ctx context.Context
+	ApiService FarlookAPI
+	platform string
+	method string
+	requestBody *map[string]interface{}
+	idempotencyKey *string
+}
+
+func (r ApiDataCallRequest) RequestBody(requestBody map[string]interface{}) ApiDataCallRequest {
+	r.requestBody = &requestBody
+	return r
+}
+
+// Use a unique key per logical operation and reuse it for retries with identical input.
+func (r ApiDataCallRequest) IdempotencyKey(idempotencyKey string) ApiDataCallRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
+}
+
+func (r ApiDataCallRequest) Execute() (map[string]interface{}, *http.Response, error) {
+	return r.ApiService.DataCallExecute(r)
+}
+
+/*
+DataCall Call a Farlook Data method
+
+Check the scope and availability in GET /v1/data/methods/{platform}/{method}. Only methods marked Available accept live requests. Start allows 50 successful Social requests per workspace per UTC month, including pages. Reuse cursors with the same input. Replays outside the permitted retention period return 409.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param platform Platform identifier, e.g. twitter.
+ @param method Method identifier, e.g. profile.
+ @return ApiDataCallRequest
+*/
+func (a *FarlookAPIService) DataCall(ctx context.Context, platform string, method string) ApiDataCallRequest {
+	return ApiDataCallRequest{
+		ApiService: a,
+		ctx: ctx,
+		platform: platform,
+		method: method,
+	}
+}
+
+// Execute executes the request
+//  @return map[string]interface{}
+func (a *FarlookAPIService) DataCallExecute(r ApiDataCallRequest) (map[string]interface{}, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  map[string]interface{}
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "FarlookAPIService.DataCall")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/data/{platform}/{method}"
+	if len(r.platform) == 0 || len(r.platform) > 40 || r.platform[0] < 'a' || r.platform[0] > 'z' || strings.Trim(r.platform, "abcdefghijklmnopqrstuvwxyz0123456789_") != "" {
+		return localVarReturnValue, nil, reportError("Invalid Data platform")
+	}
+	localVarPath = strings.Replace(localVarPath, "{"+"platform"+"}", url.PathEscape(parameterValueToString(r.platform, "platform")), -1)
+	if len(r.method) == 0 || len(r.method) > 80 || r.method[0] < 'a' || r.method[0] > 'z' || strings.Trim(r.method, "abcdefghijklmnopqrstuvwxyz0123456789_") != "" {
+		return localVarReturnValue, nil, reportError("Invalid Data method")
+	}
+	localVarPath = strings.Replace(localVarPath, "{"+"method"+"}", url.PathEscape(parameterValueToString(r.method, "method")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.requestBody == nil {
+		return localVarReturnValue, nil, reportError("requestBody is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
+	// body params
+	localVarPostBody = r.requestBody
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiDataCategoriesRequest struct {
+	ctx context.Context
+	ApiService FarlookAPI
+	category *string
+	platform *string
+	q *string
+	limit *int32
+	cursor *string
+}
+
+// Catalog category.
+func (r ApiDataCategoriesRequest) Category(category string) ApiDataCategoriesRequest {
+	r.category = &category
+	return r
+}
+
+// Catalog platform.
+func (r ApiDataCategoriesRequest) Platform(platform string) ApiDataCategoriesRequest {
+	r.platform = &platform
+	return r
+}
+
+// Catalog q.
+func (r ApiDataCategoriesRequest) Q(q string) ApiDataCategoriesRequest {
+	r.q = &q
+	return r
+}
+
+// Catalog limit.
+func (r ApiDataCategoriesRequest) Limit(limit int32) ApiDataCategoriesRequest {
+	r.limit = &limit
+	return r
+}
+
+// Catalog cursor.
+func (r ApiDataCategoriesRequest) Cursor(cursor string) ApiDataCategoriesRequest {
+	r.cursor = &cursor
+	return r
+}
+
+func (r ApiDataCategoriesRequest) Execute() (map[string]interface{}, *http.Response, error) {
+	return r.ApiService.DataCategoriesExecute(r)
+}
+
+/*
+DataCategories Read Data categories
+
+List the categories visible to this key. Filter by category, platform or search text.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiDataCategoriesRequest
+*/
+func (a *FarlookAPIService) DataCategories(ctx context.Context) ApiDataCategoriesRequest {
+	return ApiDataCategoriesRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return map[string]interface{}
+func (a *FarlookAPIService) DataCategoriesExecute(r ApiDataCategoriesRequest) (map[string]interface{}, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  map[string]interface{}
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "FarlookAPIService.DataCategories")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/data/categories"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.category != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "category", r.category, "form", "")
+	}
+	if r.platform != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "platform", r.platform, "form", "")
+	}
+	if r.q != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "q", r.q, "form", "")
+	}
+	if r.limit != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
+	}
+	if r.cursor != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "cursor", r.cursor, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiDataMethodRequest struct {
+	ctx context.Context
+	ApiService FarlookAPI
+	platform string
+	method string
+}
+
+func (r ApiDataMethodRequest) Execute() (map[string]interface{}, *http.Response, error) {
+	return r.ApiService.DataMethodExecute(r)
+}
+
+/*
+DataMethod Read Data method
+
+Inspect the input and output schemas, page price, limits and examples for one method.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param platform Platform identifier.
+ @param method Method identifier.
+ @return ApiDataMethodRequest
+*/
+func (a *FarlookAPIService) DataMethod(ctx context.Context, platform string, method string) ApiDataMethodRequest {
+	return ApiDataMethodRequest{
+		ApiService: a,
+		ctx: ctx,
+		platform: platform,
+		method: method,
+	}
+}
+
+// Execute executes the request
+//  @return map[string]interface{}
+func (a *FarlookAPIService) DataMethodExecute(r ApiDataMethodRequest) (map[string]interface{}, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  map[string]interface{}
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "FarlookAPIService.DataMethod")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/data/methods/{platform}/{method}"
+	if len(r.platform) == 0 || len(r.platform) > 40 || r.platform[0] < 'a' || r.platform[0] > 'z' || strings.Trim(r.platform, "abcdefghijklmnopqrstuvwxyz0123456789_") != "" {
+		return localVarReturnValue, nil, reportError("Invalid Data platform")
+	}
+	localVarPath = strings.Replace(localVarPath, "{"+"platform"+"}", url.PathEscape(parameterValueToString(r.platform, "platform")), -1)
+	if len(r.method) == 0 || len(r.method) > 80 || r.method[0] < 'a' || r.method[0] > 'z' || strings.Trim(r.method, "abcdefghijklmnopqrstuvwxyz0123456789_") != "" {
+		return localVarReturnValue, nil, reportError("Invalid Data method")
+	}
+	localVarPath = strings.Replace(localVarPath, "{"+"method"+"}", url.PathEscape(parameterValueToString(r.method, "method")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiDataMethodsRequest struct {
+	ctx context.Context
+	ApiService FarlookAPI
+	category *string
+	platform *string
+	q *string
+	limit *int32
+	cursor *string
+}
+
+// Catalog category.
+func (r ApiDataMethodsRequest) Category(category string) ApiDataMethodsRequest {
+	r.category = &category
+	return r
+}
+
+// Catalog platform.
+func (r ApiDataMethodsRequest) Platform(platform string) ApiDataMethodsRequest {
+	r.platform = &platform
+	return r
+}
+
+// Catalog q.
+func (r ApiDataMethodsRequest) Q(q string) ApiDataMethodsRequest {
+	r.q = &q
+	return r
+}
+
+// Catalog limit.
+func (r ApiDataMethodsRequest) Limit(limit int32) ApiDataMethodsRequest {
+	r.limit = &limit
+	return r
+}
+
+// Catalog cursor.
+func (r ApiDataMethodsRequest) Cursor(cursor string) ApiDataMethodsRequest {
+	r.cursor = &cursor
+	return r
+}
+
+func (r ApiDataMethodsRequest) Execute() (map[string]interface{}, *http.Response, error) {
+	return r.ApiService.DataMethodsExecute(r)
+}
+
+/*
+DataMethods Read Data methods
+
+Browse method IDs, prices and delivery status. Planned Social schemas may change before release and have no published price. Only verified entries are available.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiDataMethodsRequest
+*/
+func (a *FarlookAPIService) DataMethods(ctx context.Context) ApiDataMethodsRequest {
+	return ApiDataMethodsRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return map[string]interface{}
+func (a *FarlookAPIService) DataMethodsExecute(r ApiDataMethodsRequest) (map[string]interface{}, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  map[string]interface{}
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "FarlookAPIService.DataMethods")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/data/methods"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.category != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "category", r.category, "form", "")
+	}
+	if r.platform != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "platform", r.platform, "form", "")
+	}
+	if r.q != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "q", r.q, "form", "")
+	}
+	if r.limit != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
+	}
+	if r.cursor != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "cursor", r.cursor, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiDataPlatformRequest struct {
+	ctx context.Context
+	ApiService FarlookAPI
+	platform string
+}
+
+func (r ApiDataPlatformRequest) Execute() (map[string]interface{}, *http.Response, error) {
+	return r.ApiService.DataPlatformExecute(r)
+}
+
+/*
+DataPlatform Read Data platform
+
+Look up a platform and its category identifiers. Use the platform filter to list its methods.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param platform Platform identifier.
+ @return ApiDataPlatformRequest
+*/
+func (a *FarlookAPIService) DataPlatform(ctx context.Context, platform string) ApiDataPlatformRequest {
+	return ApiDataPlatformRequest{
+		ApiService: a,
+		ctx: ctx,
+		platform: platform,
+	}
+}
+
+// Execute executes the request
+//  @return map[string]interface{}
+func (a *FarlookAPIService) DataPlatformExecute(r ApiDataPlatformRequest) (map[string]interface{}, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  map[string]interface{}
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "FarlookAPIService.DataPlatform")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/data/platforms/{platform}"
+	if len(r.platform) == 0 || len(r.platform) > 40 || r.platform[0] < 'a' || r.platform[0] > 'z' || strings.Trim(r.platform, "abcdefghijklmnopqrstuvwxyz0123456789_") != "" {
+		return localVarReturnValue, nil, reportError("Invalid Data platform")
+	}
+	localVarPath = strings.Replace(localVarPath, "{"+"platform"+"}", url.PathEscape(parameterValueToString(r.platform, "platform")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiDataPlatformsRequest struct {
+	ctx context.Context
+	ApiService FarlookAPI
+	category *string
+	platform *string
+	q *string
+	limit *int32
+	cursor *string
+}
+
+// Catalog category.
+func (r ApiDataPlatformsRequest) Category(category string) ApiDataPlatformsRequest {
+	r.category = &category
+	return r
+}
+
+// Catalog platform.
+func (r ApiDataPlatformsRequest) Platform(platform string) ApiDataPlatformsRequest {
+	r.platform = &platform
+	return r
+}
+
+// Catalog q.
+func (r ApiDataPlatformsRequest) Q(q string) ApiDataPlatformsRequest {
+	r.q = &q
+	return r
+}
+
+// Catalog limit.
+func (r ApiDataPlatformsRequest) Limit(limit int32) ApiDataPlatformsRequest {
+	r.limit = &limit
+	return r
+}
+
+// Catalog cursor.
+func (r ApiDataPlatformsRequest) Cursor(cursor string) ApiDataPlatformsRequest {
+	r.cursor = &cursor
+	return r
+}
+
+func (r ApiDataPlatformsRequest) Execute() (map[string]interface{}, *http.Response, error) {
+	return r.ApiService.DataPlatformsExecute(r)
+}
+
+/*
+DataPlatforms Read Data platforms
+
+Find platforms by name or identifier.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiDataPlatformsRequest
+*/
+func (a *FarlookAPIService) DataPlatforms(ctx context.Context) ApiDataPlatformsRequest {
+	return ApiDataPlatformsRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return map[string]interface{}
+func (a *FarlookAPIService) DataPlatformsExecute(r ApiDataPlatformsRequest) (map[string]interface{}, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  map[string]interface{}
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "FarlookAPIService.DataPlatforms")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/data/platforms"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.category != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "category", r.category, "form", "")
+	}
+	if r.platform != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "platform", r.platform, "form", "")
+	}
+	if r.q != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "q", r.q, "form", "")
+	}
+	if r.limit != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
+	}
+	if r.cursor != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "cursor", r.cursor, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

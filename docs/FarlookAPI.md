@@ -11,6 +11,12 @@ Method | HTTP request | Description
 [**Contents**](FarlookAPI.md#Contents) | **Post** /v1/contents | Read archived pages
 [**Crawl**](FarlookAPI.md#Crawl) | **Post** /v1/crawl | Read a bounded set of site pages
 [**CreateMonitor**](FarlookAPI.md#CreateMonitor) | **Post** /v1/monitors | Schedule page or site checks
+[**DataCall**](FarlookAPI.md#DataCall) | **Post** /v1/data/{platform}/{method} | Call a Farlook Data method
+[**DataCategories**](FarlookAPI.md#DataCategories) | **Get** /v1/data/categories | Read Data categories
+[**DataMethod**](FarlookAPI.md#DataMethod) | **Get** /v1/data/methods/{platform}/{method} | Read Data method
+[**DataMethods**](FarlookAPI.md#DataMethods) | **Get** /v1/data/methods | Read Data methods
+[**DataPlatform**](FarlookAPI.md#DataPlatform) | **Get** /v1/data/platforms/{platform} | Read Data platform
+[**DataPlatforms**](FarlookAPI.md#DataPlatforms) | **Get** /v1/data/platforms | Read Data platforms
 [**Extract**](FarlookAPI.md#Extract) | **Post** /v1/extract | Turn a page into readable content
 [**GetMonitor**](FarlookAPI.md#GetMonitor) | **Get** /v1/monitors/{id} | Inspect a monitor and its pages
 [**Job**](FarlookAPI.md#Job) | **Get** /v1/jobs/{id} | Get a job and its result
@@ -490,6 +496,448 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## DataCall
+
+> map[string]interface{} DataCall(ctx, platform, method).RequestBody(requestBody).IdempotencyKey(idempotencyKey).Execute()
+
+Call a Farlook Data method
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/farlookhq/farlook-go"
+)
+
+func main() {
+	platform := "platform_example" // string | Platform identifier, e.g. twitter.
+	method := "method_example" // string | Method identifier, e.g. profile.
+	requestBody := map[string]interface{}{"key": interface{}(123)} // map[string]interface{} |
+	idempotencyKey := "idempotencyKey_example" // string | Use a unique key per logical operation and reuse it for retries with identical input. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.FarlookAPI.DataCall(context.Background(), platform, method).RequestBody(requestBody).IdempotencyKey(idempotencyKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `FarlookAPI.DataCall``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `DataCall`: map[string]interface{}
+	fmt.Fprintf(os.Stdout, "Response from `FarlookAPI.DataCall`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**platform** | **string** | Platform identifier, e.g. twitter. |
+**method** | **string** | Method identifier, e.g. profile. |
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDataCallRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **requestBody** | **map[string]interface{}** |  |
+ **idempotencyKey** | **string** | Use a unique key per logical operation and reuse it for retries with identical input. |
+
+### Return type
+
+**map[string]interface{}**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## DataCategories
+
+> map[string]interface{} DataCategories(ctx).Category(category).Platform(platform).Q(q).Limit(limit).Cursor(cursor).Execute()
+
+Read Data categories
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/farlookhq/farlook-go"
+)
+
+func main() {
+	category := "category_example" // string | Catalog category. (optional)
+	platform := "platform_example" // string | Catalog platform. (optional)
+	q := "q_example" // string | Catalog q. (optional)
+	limit := int32(56) // int32 | Catalog limit. (optional)
+	cursor := "cursor_example" // string | Catalog cursor. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.FarlookAPI.DataCategories(context.Background()).Category(category).Platform(platform).Q(q).Limit(limit).Cursor(cursor).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `FarlookAPI.DataCategories``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `DataCategories`: map[string]interface{}
+	fmt.Fprintf(os.Stdout, "Response from `FarlookAPI.DataCategories`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDataCategoriesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **category** | **string** | Catalog category. |
+ **platform** | **string** | Catalog platform. |
+ **q** | **string** | Catalog q. |
+ **limit** | **int32** | Catalog limit. |
+ **cursor** | **string** | Catalog cursor. |
+
+### Return type
+
+**map[string]interface{}**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## DataMethod
+
+> map[string]interface{} DataMethod(ctx, platform, method).Execute()
+
+Read Data method
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/farlookhq/farlook-go"
+)
+
+func main() {
+	platform := "platform_example" // string | Platform identifier.
+	method := "method_example" // string | Method identifier.
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.FarlookAPI.DataMethod(context.Background(), platform, method).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `FarlookAPI.DataMethod``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `DataMethod`: map[string]interface{}
+	fmt.Fprintf(os.Stdout, "Response from `FarlookAPI.DataMethod`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**platform** | **string** | Platform identifier. |
+**method** | **string** | Method identifier. |
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDataMethodRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+**map[string]interface{}**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## DataMethods
+
+> map[string]interface{} DataMethods(ctx).Category(category).Platform(platform).Q(q).Limit(limit).Cursor(cursor).Execute()
+
+Read Data methods
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/farlookhq/farlook-go"
+)
+
+func main() {
+	category := "category_example" // string | Catalog category. (optional)
+	platform := "platform_example" // string | Catalog platform. (optional)
+	q := "q_example" // string | Catalog q. (optional)
+	limit := int32(56) // int32 | Catalog limit. (optional)
+	cursor := "cursor_example" // string | Catalog cursor. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.FarlookAPI.DataMethods(context.Background()).Category(category).Platform(platform).Q(q).Limit(limit).Cursor(cursor).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `FarlookAPI.DataMethods``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `DataMethods`: map[string]interface{}
+	fmt.Fprintf(os.Stdout, "Response from `FarlookAPI.DataMethods`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDataMethodsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **category** | **string** | Catalog category. |
+ **platform** | **string** | Catalog platform. |
+ **q** | **string** | Catalog q. |
+ **limit** | **int32** | Catalog limit. |
+ **cursor** | **string** | Catalog cursor. |
+
+### Return type
+
+**map[string]interface{}**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## DataPlatform
+
+> map[string]interface{} DataPlatform(ctx, platform).Execute()
+
+Read Data platform
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/farlookhq/farlook-go"
+)
+
+func main() {
+	platform := "platform_example" // string | Platform identifier.
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.FarlookAPI.DataPlatform(context.Background(), platform).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `FarlookAPI.DataPlatform``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `DataPlatform`: map[string]interface{}
+	fmt.Fprintf(os.Stdout, "Response from `FarlookAPI.DataPlatform`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**platform** | **string** | Platform identifier. |
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDataPlatformRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**map[string]interface{}**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## DataPlatforms
+
+> map[string]interface{} DataPlatforms(ctx).Category(category).Platform(platform).Q(q).Limit(limit).Cursor(cursor).Execute()
+
+Read Data platforms
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/farlookhq/farlook-go"
+)
+
+func main() {
+	category := "category_example" // string | Catalog category. (optional)
+	platform := "platform_example" // string | Catalog platform. (optional)
+	q := "q_example" // string | Catalog q. (optional)
+	limit := int32(56) // int32 | Catalog limit. (optional)
+	cursor := "cursor_example" // string | Catalog cursor. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.FarlookAPI.DataPlatforms(context.Background()).Category(category).Platform(platform).Q(q).Limit(limit).Cursor(cursor).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `FarlookAPI.DataPlatforms``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `DataPlatforms`: map[string]interface{}
+	fmt.Fprintf(os.Stdout, "Response from `FarlookAPI.DataPlatforms`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDataPlatformsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **category** | **string** | Catalog category. |
+ **platform** | **string** | Catalog platform. |
+ **q** | **string** | Catalog q. |
+ **limit** | **int32** | Catalog limit. |
+ **cursor** | **string** | Catalog cursor. |
+
+### Return type
+
+**map[string]interface{}**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
